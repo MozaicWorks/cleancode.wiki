@@ -6,7 +6,7 @@ We know how to write better code. But the code samples we find online are typica
 
 The goal of this project is to document clean code solutions for common coding patterns. We hope that this repository will increase developers' familiarity with clean code and maybe even improve the samples we find online.
 
-## What
+## What you'll find here
 
 The repository contains a wiki and code samples, comparing bad examples with the clean code alternatives. You can see in the sidebar what's been done until now.
 
