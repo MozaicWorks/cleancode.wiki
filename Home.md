@@ -8,7 +8,7 @@ The goal of this project is to document clean code solutions for common coding p
 
 ## What
 
-The repository contains a wiki and code samples, comparing bad examples with the clean code alternatives.
+The repository contains a wiki and code samples, comparing bad examples with the clean code alternatives. You can see in the sidebar what's been done until now.
 
 ## Who is involved
 
