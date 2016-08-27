@@ -23,6 +23,8 @@ An alternative notation found in certain programming languages is:
 for(item in aCollection) do_something_with_item(item);
 ~~~~~~~~~~~~~~~
 
+[Groovy code](https://github.com/MozaicWorks/cleancode/blob/master/groovy/simple-loops/for_and_each.groovy)
+
 ## Issues
 
 This example has a few clean code issues:
@@ -51,6 +53,8 @@ aCollection.each{do_something_with_item(aCollection)
 ~~~~~
 
 This method slightly clarifies the intent by placing first the collection on which the operation takes place. It is a bit better than the _for_ loop but not much better.
+
+[Groovy code](https://github.com/MozaicWorks/cleancode/blob/master/groovy/simple-loops/for_and_each.groovy)
 
 ### Transform each element of the collection into something else with _.map()_
 
