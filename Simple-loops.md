@@ -1,4 +1,4 @@
-**Disclaimer: the code samples are written in a Java-like, simplified syntax. You will need to search how this is done in your favourite programming language. Once you find out, please give back by adding the code samples in your favourite programming language ** 
+*Disclaimer: the code samples are written in a Java-like, simplified syntax. You will need to search how this is done in your favourite programming language. Once you find out, please give back by adding the code samples in your favourite programming language* 
 
 # The usual pattern
 
