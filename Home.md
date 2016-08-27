@@ -12,7 +12,7 @@ The repository contains a wiki and code samples, comparing bad examples with the
 
 ## Who is involved
 
-The project was started by [Alex Bolboaca](http://alexbolboaca.ro), the [Mozaic Works](http://mozaicworks.com) and the [MozaicLabs](https://mozaiclabs.co) team. We invite contributions, including (and not limited to):
+The project was started by [Alex Bolboaca](http://alexbolboaca.ro), the [Mozaic Works](http://mozaicworks.com) and the [MozaicLabs](https://mozaiclabs.com) team. We invite contributions, including (and not limited to):
 
 * edit the wiki pages
 * review and improving the code samples
