@@ -110,6 +110,8 @@ The same operation can be done with the _reduce()_ function. The _reduce()_ func
 return employees.reduce{amountValue, item -> amountValue + item.salary} 
 ~~~~
 
+[Groovy code](https://github.com/MozaicWorks/cleancode/blob/master/groovy/aggregate-collection-elements/for_and_inject.groovy)
+
 ### Find all items that conform to a criteria
 
 Let's keep the previous example and say you need to compute the total salary but only for employees with salary bigger than €2000. We will design it properly this time, with a Money class.
