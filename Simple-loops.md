@@ -88,6 +88,8 @@ or, the short version:
 return userNames.map{new User(it)}
 ~~~~~
 
+[Groovy code](https://github.com/MozaicWorks/cleancode/blob/master/groovy/transform-collection/for_and_collect.groovy)
+
 ### Apply an aggregation (e.g. +, > ) operation on all elements of the collections with _.reduce()_
 
 Let's assume you have a collection of Employee, each of them has a salary figure and you want to compute the total amount spent monthly on salaries.
