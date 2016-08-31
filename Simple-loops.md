@@ -206,10 +206,6 @@ Money maxSalary = Money.euro(5000);
 return employees.find{it.salary > minSalary};
 ~~~~~
 
-## A complex example
-
-_TO DO_
-
 ## Conclusion
 
 Once you understand the intent of the loop, it's easy to rewrite it by taking advantage of functional constructs. After a while, they become second nature. But, if you find it hard to do it, first write the _for_ loop and, once it works, refactor it to take advantage of the patterns described above.
