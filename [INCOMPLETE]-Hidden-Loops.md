@@ -15,6 +15,8 @@ Result winner(Board board){
 }
 ~~~~~
 
+[Groovy](https://github.com/MozaicWorks/cleancode/blob/master/groovy/hidden-loops/ticTacToeWinner.groovy)
+
 ## Issues
 
 This code has a few issues. 
