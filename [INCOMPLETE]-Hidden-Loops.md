@@ -34,9 +34,9 @@ A simple way to remove similarity exists: replace the conditions inside the _if(
 
 ~~~~~
 Result winner(Board board){
-    if(notGameOverRule.applies(board)) return Result.GameNotOverYet;
-    if(xWinsRule.applies(board)) return Result.XWins;
-    if(0WinsRule.applies(board)) return Result.0Wins;
+    if(xWinsRule.matchesFor(board)) return Result.XWins;
+    if(0WinsRule.matchesFor(board)) return Result.0Wins;
+    if(notGameOverRule.matchesFor(board)) return Result.GameNotOverYet;
     return Result.Draw;
 }
 ~~~~~
@@ -62,6 +62,8 @@ Result winner(Board board, Map<Rule, Result> rulesToResult){
     }
 }
 ~~~~~
+
+The order of the rules is very important. It's very easy to mix it up, so make sure you test it thoroughly (you have unit tests, don't you?).
 
 ## Third step: Refactor _for_ statement
 
