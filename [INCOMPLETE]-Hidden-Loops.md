@@ -74,6 +74,12 @@ Result winner(Board board, Map<Rule, Result> rulesToResult){
 }
 ~~~~~
 
+## (Optional) Fourth step: Make rules configurable
+
+The rules can be now created in the entry point of the application and injected wherever they're needed. This allows a large amount of control on the behavior of the program. It allows turning from a TicTacToe implementation into a TicTacToe game engine with customizable rules.
+
+The next step, if needed, is to extract the rules into a configuration file or a configuration DSL. It's not mandatory, but the refactoring has opened up this option.
+
 ## Conclusion
 
 We removed similarity and the Open Closed Principle violation by exposing the hidden loop and refactoring it. The resulting code allows us to add a new board and/or adjust the rules without changing the _winner()_ method. We can throw almost any change or feature to this codebase; as long as the need to compute a winner exists, this  method can remain unchanged. One last thing to worry about when programming.
