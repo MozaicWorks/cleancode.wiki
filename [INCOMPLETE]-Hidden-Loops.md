@@ -76,6 +76,8 @@ Result winner(Board board, Map<Rule, Result> rulesToResult){
 }
 ~~~~~
 
+[Groovy](https://github.com/MozaicWorks/cleancode/blob/master/groovy/hidden-loops/ticTacToeWinner.groovy)
+
 ## (Optional) Fourth step: Make rules configurable
 
 The rules can be now created in the entry point of the application and injected wherever they're needed. This allows a large amount of control on the behavior of the program. It allows turning from a TicTacToe implementation into a TicTacToe game engine with customizable rules.
