@@ -47,9 +47,10 @@ This hasn't completely solved the similarity, so we need a second step. We have 
 
 ~~~~~
 Map<Rule, Result> rulesToResult = new HashMap<Rule, Result>();
-rulesToResult.put(new NotOverGameRule(), result: Result.GameNotOverYet);
 rulesToResult.put(new XWinsRule(), result: Result.XWins);
 rulesToResult.put(new OWinsRule(), result: Result.OWins);
+rulesToResult.put(new NotOverGameRule(), result: Result.GameNotOverYet);
+rulesToResult.put(new DefaultRule(), result: Result.Draw);
 ~~~~~
 
 resulting in code like this:
@@ -66,12 +67,10 @@ Result winner(Board board, Map<Rule, Result> rulesToResult){
 
 As we've seen in the Simple loops page, we can easily replace this _for_ loop with a functional construct:
 
-[TO FIX EXAMPLE]
 ~~~~~
 Result winner(Board board, Map<Rule, Result> rulesToResult){
-    return rulesToResult.keys().map{
-        if(it.applies(board) return rulesToResult[it]
-    }
+    Entry<Rule, Result> firstItemWhoseRuleMatches = rulesToResults.find{ ruleToResult->(ruleToResult.key.matchesFor(board)) }
+    return firstItemWhoseRuleMatches.value
 }
 ~~~~~
 
