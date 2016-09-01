@@ -8,11 +8,73 @@ The easiest way to implement the algorithm is through a series of _if_ statement
 
 ~~~~~
 Result winner(Board board){
-    if(board.notFilledYet) return Result.GameNotOverYet;
+    if(board.notFilledYet()) return Result.GameNotOverYet;
     if(board.anyLineFilledWith('x') || board.anyColumnFilledWith('x') || board.anyDiagonalFilledWith('x')) return Result.XWins;
     if(board.anyLineFilledWith('0') || board.anyColumnFilledWith('0') || board.anyDiagonalFilledWith('0')) return Result.0Wins;
     return Result.Draw;
 }
 ~~~~~
 
-[TODO]
+## Issues
+
+This code has a few issues. 
+First, there's code similarity. All statements have the following structure:
+
+~~~~~
+if(condition) return Result.[AResult]
+~~~~~
+
+This is a potential changeability risk. We can imagine a situation when a feature request will involve changing all similar if statements.
+
+Second, there's a potential violation of Open Closed Principle. If we add a 3D board for example, we need to add a Board3D class but also add more if statements. But why should the winner() method depend on the board's topology?
+
+## First step: removing similarity
+
+A simple way to remove similarity exists: replace the conditions inside the _if(...)_ statements with rule classes applied on the board structure.
+
+~~~~~
+Result winner(Board board){
+    if(notGameOverRule.applies(board)) return Result.GameNotOverYet;
+    if(xWinsRule.applies(board)) return Result.XWins;
+    if(0WinsRule.applies(board)) return Result.0Wins;
+    return Result.Draw;
+}
+~~~~~
+
+## Second step: making the loop explicit
+
+This hasn't completely solved the similarity, so we need a second step. We have a list of rules that apply on the same structure, with their corresponding result. A data structure can solve this:
+
+~~~~~
+Map<Rule, Result> rulesToResult = new HashMap<Rule, Result>();
+rulesToResult.put(new NotOverGameRule(), result: Result.GameNotOverYet);
+rulesToResult.put(new XWinsRule(), result: Result.XWins);
+rulesToResult.put(new OWinsRule(), result: Result.OWins);
+~~~~~
+
+resulting in code like this:
+
+~~~~~
+Result winner(Board board, Map<Rule, Result> rulesToResult){
+    for(Rule rule in rulesToResult.keys()){
+        if(rule.applies(board) return rulesToResult[rule];
+    }
+}
+~~~~~
+
+## Third step: Refactor _for_ statement
+
+As we've seen in the Simple loops page, we can easily replace this _for_ loop with a functional construct:
+
+[TO FIX EXAMPLE]
+~~~~~
+Result winner(Board board, Map<Rule, Result> rulesToResult){
+    return rulesToResult.keys().map{
+        if(it.applies(board) return rulesToResult[it]
+    }
+}
+~~~~~
+
+## Conclusion
+
+We removed similarity and the Open Closed Principle violation by exposing the hidden loop and refactoring it. The resulting code allows us to add a new board and/or adjust the rules without changing the _winner()_ method. We can throw almost any change or feature to this codebase; as long as the need to compute a winner exists, this  method can remain unchanged. One last thing to worry about when programming.
