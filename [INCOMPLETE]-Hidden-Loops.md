@@ -8,9 +8,9 @@ The easiest way to implement the algorithm is through a series of _if_ statement
 
 ~~~~~
 Result winner(Board board){
-    if(board.notFilledYet()) return Result.GameNotOverYet;
     if(board.anyLineFilledWith('x') || board.anyColumnFilledWith('x') || board.anyDiagonalFilledWith('x')) return Result.XWins;
     if(board.anyLineFilledWith('0') || board.anyColumnFilledWith('0') || board.anyDiagonalFilledWith('0')) return Result.0Wins;
+    if(board.notFilledYet()) return Result.GameNotOverYet;
     return Result.Draw;
 }
 ~~~~~
